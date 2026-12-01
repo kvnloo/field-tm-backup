@@ -1,4 +1,4 @@
-ARG QFIELDCLOUD_TAG=26.3
+ARG QFIELDCLOUD_TAG=26.31
 FROM ghcr.io/opengisch/qfieldcloud-qgis:${QFIELDCLOUD_TAG} AS build
 USER root
 RUN apt-get update --quiet \

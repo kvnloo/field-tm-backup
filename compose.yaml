@@ -116,7 +116,7 @@ x-qfield-common: &qfield-common
 
 services:
   proxy:
-    image: "bunkerity/bunkerweb-all-in-one:1.6.8"
+    image: "bunkerity/bunkerweb-all-in-one:1.6.18"
     depends_on:
       central-ui:
         condition: service_completed_successfully
@@ -333,7 +333,7 @@ services:
 
   pyxform:
     profiles: ["central"]
-    image: "ghcr.io/getodk/pyxform-http:v4.2.0"
+    image: "ghcr.io/getodk/pyxform-http:v4.5.0"
     networks:
       - ftm-net
     restart: "unless-stopped"
@@ -346,7 +346,7 @@ services:
   # NOTE: this is required, else Central gives 500 response on user creation
   mail:
     profiles: ["central", "qfield", "login"]
-    image: "axllent/mailpit:v1.29.2"
+    image: "axllent/mailpit:v1.34.1"
     networks:
       - ftm-net
     restart: "unless-stopped"
@@ -636,7 +636,7 @@ services:
 
   s3-init:
     profiles: ["qfield"]
-    image: docker.io/amazon/aws-cli:2.38.0
+    image: docker.io/amazon/aws-cli:2.43.0
     depends_on:
       s3:
         condition: service_healthy

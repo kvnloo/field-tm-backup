@@ -131,7 +131,7 @@ backup:
     existingSecret: ""
     image:
       repository: amazon/aws-cli
-      tag: "2.38.0"
+      tag: "2.43.0"
       pullPolicy: IfNotPresent
   resources: {}
   securityContext: {}

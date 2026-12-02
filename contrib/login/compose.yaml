@@ -75,7 +75,7 @@ services:
   # Render the Hanko config template with environment variable substitution.
   # Output is written to the hanko_config volume, consumed by hanko-migrate and hanko.
   hanko-config:
-    image: alpine:3.23
+    image: alpine:3.24
     command: >
       sh -c "apk add --no-cache gettext &&
              envsubst < /tpl/hanko-config.tpl.yaml > /config/hanko-config.yaml &&
@@ -109,7 +109,7 @@ services:
 
   # Run Hanko database migrations once before the server starts.
   hanko-migrate:
-    image: ghcr.io/teamhanko/hanko:v2.1.0
+    image: ghcr.io/teamhanko/hanko:v2.7.0
     command: migrate up --config /config/hanko-config.yaml
     volumes:
       - hanko_config:/config:ro
@@ -126,7 +126,7 @@ services:
   # Public API on :8000 (internal), exposed on host port 8088 and via the proxy.
   # Admin API on :8001 (internal only, not exposed).
   hanko:
-    image: ghcr.io/teamhanko/hanko:v2.1.0
+    image: ghcr.io/teamhanko/hanko:v2.7.0
     command: serve all --config /config/hanko-config.yaml
     ports:
       - "8088:8000"

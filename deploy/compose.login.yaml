@@ -62,7 +62,7 @@ services:
   # --------------------------------------------------------------------------
 
   hanko-config:
-    image: alpine:3.23
+    image: alpine:3.24
     command: >
       sh -c "apk add --no-cache gettext &&
              envsubst < /tpl/hanko-config.tpl.yaml > /config/hanko-config.yaml &&
@@ -97,7 +97,7 @@ services:
     restart: "on-failure:2"
 
   hanko-migrate:
-    image: ghcr.io/teamhanko/hanko:v2.1.0
+    image: ghcr.io/teamhanko/hanko:v2.7.0
     command: migrate up --config /config/hanko-config.yaml
     volumes:
       - hanko_config:/config:ro
@@ -111,7 +111,7 @@ services:
     restart: "on-failure:2"
 
   hanko:
-    image: ghcr.io/teamhanko/hanko:v2.1.0
+    image: ghcr.io/teamhanko/hanko:v2.7.0
     command: serve all --config /config/hanko-config.yaml
     # No host port exposure in prod - access via the proxy only.
     volumes:

@@ -91,7 +91,7 @@ services:
       retries: 10
 
   pyxform:
-    image: "ghcr.io/getodk/pyxform-http:v4.2.0"
+    image: "ghcr.io/getodk/pyxform-http:v4.5.0"
     networks:
       - ftm-net
     restart: "unless-stopped"
